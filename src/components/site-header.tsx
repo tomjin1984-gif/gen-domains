@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function SiteHeader(){return <header className="topbar"><Link href="/" className="brand">gen<span>.domains</span></Link><nav className="toplinks"><Link className="optional" href="/products">Products</Link><Link className="optional" href="/pricing">Pricing</Link><Link href="/login">Sign in</Link><Link className="btn primary small" href="/dashboard">Launch App →</Link></nav></header>}
