@@ -1,0 +1,12 @@
+import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+await mkdir('dist/server',{recursive:true});
+await mkdir('dist/.openai',{recursive:true});
+let source=await readFile('worker/index.js','utf8');
+const html=await readFile('public/index.html','utf8');
+const css=await readFile('public/app.css','utf8');
+const js=await readFile('public/app.js','utf8');
+source=source.replace('/* ASSETS */',`const ASSETS = ${JSON.stringify({'/':{type:'text/html; charset=utf-8',body:html},'/app.css':{type:'text/css; charset=utf-8',body:css},'/app.js':{type:'text/javascript; charset=utf-8',body:js}})};`);
+await writeFile('dist/server/index.js',source);
+await cp('.openai/hosting.json','dist/.openai/hosting.json');
+await cp('drizzle','dist/drizzle',{recursive:true});
+console.log('Built Gen.domains Worker and database migrations.');
